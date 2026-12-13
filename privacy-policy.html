@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — AGY TALK</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --badge-bg: #ecfdf5;
+      --badge-text: #065f46;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 64px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    header {
+      padding: 28px 32px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    }
+    .brand { display: flex; flex-direction: column; gap: 4px; }
+    .brand-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    h1 { font-size: 1.65rem; font-weight: 700; color: var(--text); }
+    .meta { font-size: 0.875rem; color: var(--muted); }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #ffffff; }
+    main { padding: 32px; }
+    .summary-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+    section { margin-bottom: 24px; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    p, li { margin-bottom: 8px; color: #1e293b; }
+    ul { padding-left: 22px; margin-bottom: 10px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .hidden { display: none; }
+    footer {
+      padding: 18px 32px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-tag">AGY TALK • v3.0.0</span>
+        <h1>Privacy Policy / นโยบายความเป็นส่วนตัว</h1>
+        <p class="meta">Package: <code>com.teamagent.antigravityvoice</code> • Effective: 2026-12-13</p>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btnTh" onclick="setLang('th')">ภาษาไทย</button>
+        <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <main id="contentTh">
+      <div class="summary-box">
+        <strong>สรุปสำคัญ:</strong> แอป <strong>AGY TALK</strong> ไม่มีระบบบัญชีผู้ใช้ ไม่มีการเก็บข้อมูลเสียง รูปภาพ หรือข้อความของคุณไว้บนเซิร์ฟเวอร์ของผู้พัฒนา ข้อมูลทั้งหมดส่งตรงไปยังเครื่องคอมพิวเตอร์ส่วนตัว (AGY PC Link / Bridge) ที่คุณตั้งค่าเองผ่าน HTTPS เท่านั้น
+      </div>
+      <section>
+        <h2>1. ข้อมูลที่แอปเข้าถึงและเหตุผลการขอสิทธิ์</h2>
+        <ul>
+          <li><strong>ไมโครโฟน (<code>RECORD_AUDIO</code>, <code>FOREGROUND_SERVICE_MICROPHONE</code>):</strong> ใช้เมื่อผู้ใช้กดพูดถาม, เปิดโหมดพูดแทรก (AEC Barge-In), โหมด Standby, หรือบันทึกการประชุม</li>
+          <li><strong>กล้อง (<code>CAMERA</code>):</strong> ใช้เฉพาะเมื่อผู้ใช้กดสแกน QR Code จับคู่ PC หรือกดถ่ายภาพแนบคำถาม (Snap & Ask)</li>
+          <li><strong>ไฟล์สื่อและ ROM ที่ผู้ใช้เลือกเอง (<code>ACTION_OPEN_DOCUMENT</code>):</strong> ใช้เมื่อผู้ใช้เลือกรูปภาพ วิดีโอ หรือไฟล์ Retro ROM จากเครื่องมาแสดงบนจอ OLED ของแอป โดยไฟล์ประมวลผลบนอุปกรณ์ของคุณเท่านั้น</li>
+          <li><strong>การเชื่อมต่อเครือข่าย (<code>INTERNET</code>):</strong> ใช้เชื่อมต่อกับ AGY PC Link / Bridge ที่คุณตั้งค่าไว้ และโหลดสื่อเมื่อผู้ใช้เปิดดู YouTube หรือ Retro EmulatorJS ใน WebView</li>
+        </ul>
+      </section>
+      <section>
+        <h2>2. การจัดเก็บและการสำรองข้อมูล</h2>
+        <ul>
+          <li><strong>ไม่มีเซิร์ฟเวอร์ผู้พัฒนาเก็บข้อมูล:</strong> ข้อความ เสียง และภาพแนบถูกประมวลผลแบบชั่วคราว (Ephemeral) เพื่อส่งตรงไปยัง PC ของคุณ</li>
+          <li><strong>ปิด Cloud Backup & Device Transfer:</strong> Token การจับคู่และการตั้งค่าถูกเก็บในอุปกรณ์ของคุณเท่านั้น และปิด <code>allowBackup</code> / <code>dataExtractionRules</code> เพื่อไม่ให้ Token ถูกสำรองขึ้นคลาวด์อัตโนมัติ</li>
+          <li><strong>การลบข้อมูล:</strong> แอปไม่มีบัญชีผู้ใช้ คุณสามารถล้าง Token, ประวัติแชท, หรือถอนการติดตั้งแอปได้ทุกเมื่อ</li>
+        </ul>
+      </section>
+      <section>
+        <h2>3. บริการภายนอก (Third-Party Services)</h2>
+        <p>เมื่อผู้ใช้เลือกเปิดดูวิดีโอ YouTube หรือโหลด Core ของ EmulatorJS ผ่านหน้าจอ WebView ภายในแอป การเชื่อมต่อดังกล่าวจะเป็นไปตามนโยบายความเป็นส่วนตัวของบริการนั้นๆ (Google/YouTube, EmulatorJS CDN) โดยแอปไม่มีการฝัง SDK โฆษณาหรือตัวติดตามพฤติกรรมผู้ใช้</p>
+      </section>
+      <section>
+        <h2>4. ช่องทางติดต่อผู้พัฒนา</h2>
+        <p>หากมีคำถามเกี่ยวกับความเป็นส่วนตัว กรุณาติดต่อผู้พัฒนาผ่านอีเมลสนับสนุนที่ระบุไว้ในหน้า Google Play Store ของแอป <strong>AGY TALK</strong></p>
+      </section>
+    </main>
+
+    <main id="contentEn" class="hidden">
+      <div class="summary-box">
+        <strong>Key Summary:</strong> <strong>AGY TALK</strong> does not require user accounts and does not store your voice, photos, or messages on developer servers. All data is transmitted ephemerally and directly over HTTPS to your own self-hosted AGY PC Link / Bridge.
+      </div>
+      <section>
+        <h2>1. Permissions &amp; Data Accessed</h2>
+        <ul>
+          <li><strong>Microphone (<code>RECORD_AUDIO</code>, <code>FOREGROUND_SERVICE_MICROPHONE</code>):</strong> Used only when you tap to speak, enable AEC voice barge-in, use Standby mode, or record hybrid meetings.</li>
+          <li><strong>Camera (<code>CAMERA</code>):</strong> Used only when you scan a PC pairing QR code or snap a photo to attach to your question.</li>
+          <li><strong>User-Selected Media &amp; ROMs (<code>ACTION_OPEN_DOCUMENT</code>):</strong> Used when you manually pick images, videos, or Retro ROM files to display on the in-app OLED screen; files remain on your device.</li>
+          <li><strong>Network Access (<code>INTERNET</code>):</strong> Used to connect to your configured AGY PC Link / Bridge and, when initiated by you, to load YouTube embeds or EmulatorJS cores inside WebView.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>2. Storage &amp; Security</h2>
+        <ul>
+          <li><strong>Zero Developer Cloud Storage:</strong> Voice, images, and chat messages are processed ephemerally between your phone and your own PC.</li>
+          <li><strong>No Cloud Backup:</strong> Pairing URLs and tokens stay strictly on-device with <code>allowBackup="false"</code> and restrictive Android 12+ <code>dataExtractionRules</code>.</li>
+          <li><strong>User Control:</strong> No account creation is required; you can clear tokens/history or uninstall the app anytime.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>3. Third-Party Content</h2>
+        <p>When you choose to play YouTube videos or load EmulatorJS runtime cores in WebView, those requests are governed by the respective service policies. AGY TALK contains no advertising SDKs or behavioral analytics trackers.</p>
+      </section>
+      <section>
+        <h2>4. Contact</h2>
+        <p>For privacy inquiries, please contact the developer via the support email listed on the <strong>AGY TALK</strong> Google Play Store page.</p>
+      </section>
+    </main>
+
+    <footer>
+      AGY TALK (v3.0.0) • Package ID: <code>com.teamagent.antigravityvoice</code>
+    </footer>
+  </div>
+  <script>
+    function setLang(lang) {
+      var th = document.getElementById('contentTh');
+      var en = document.getElementById('contentEn');
+      var bTh = document.getElementById('btnTh');
+      var bEn = document.getElementById('btnEn');
+      if (lang === 'en') {
+        th.classList.add('hidden'); en.classList.remove('hidden');
+        bTh.classList.remove('active'); bEn.classList.add('active');
+      } else {
+        en.classList.add('hidden'); th.classList.remove('hidden');
+        bEn.classList.remove('active'); bTh.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
