@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -30,8 +30,6 @@
     a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-
-    /* Nav */
     nav {
       position: sticky; top: 0; z-index: 50;
       background: rgba(8, 11, 24, 0.85);
@@ -57,8 +55,6 @@
       padding: 6px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
     }
     .lang-btn:hover { border-color: var(--cyan); }
-
-    /* Hero */
     .hero { padding: 64px 0 44px; text-align: center; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
@@ -96,19 +92,12 @@
       background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35);
       color: var(--emerald);
     }
-
-    /* Sections */
     section { padding: 36px 0; }
     h2 { font-size: 1.5rem; color: var(--gold); margin-bottom: 18px; font-weight: 800; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px;
-    }
+    .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
     .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: var(--cyan); }
     .card p { color: var(--muted); font-size: 0.94rem; }
-
-    /* Support Card */
     .support-card {
       background: linear-gradient(145deg, #151C38 0%, #10152B 100%);
       border: 1px solid rgba(251, 191, 36, 0.4);
@@ -117,8 +106,6 @@
     .support-card p { max-width: 660px; margin: 0 auto 12px; color: var(--muted); }
     .support-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
     .support-note { margin-top: 14px; font-size: 0.85rem; color: var(--muted); opacity: 0.9; }
-
-    /* Contact & Footer */
     .contact-list { list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.95rem; }
     footer {
       margin-top: 32px; padding: 24px 0 36px;
@@ -142,7 +129,6 @@
       </div>
     </div>
   </nav>
-
   <main class="container">
     <section class="hero">
       <div class="badge" data-th="🎙️ AGY TALK · Android API 36 · Privacy-First" data-en="🎙️ AGY TALK · Android API 36 · Privacy-First">🎙️ AGY TALK · Android API 36 · Privacy-First</div>
@@ -152,7 +138,6 @@
          data-en="Smart Android Voice Assistant &amp; OLED Companion — link your PC workspace via QR Code or try Offline Demo mode, secured with AndroidKeyStore encryption.">
         ผู้ช่วยสั่งงานด้วยเสียงอัจฉริยะและหน้าจอ OLED คู่ใจบน Android — เชื่อมต่อ PC-Link ผ่าน QR Code หรือใช้งานโหมดออฟไลน์ได้ทันที ปลอดภัยด้วยการเข้ารหัส AndroidKeyStore
       </p>
-
       <div class="cta-row">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.teamagent.agytalk" target="_blank" rel="noopener"
            data-th="▶ Google Play (AGY TALK)" data-en="▶ Google Play (AGY TALK)">▶ Google Play (AGY TALK)</a>
@@ -161,7 +146,6 @@
         <a class="btn btn-coffee" href="#support"
            data-th="☕ สนับสนุน / ค่ากาแฟ" data-en="☕ Support Creator">☕ สนับสนุน / ค่ากาแฟ</a>
       </div>
-
       <div class="pills">
         <span class="pill">AndroidKeyStore Encrypted</span>
         <span class="pill">No Ad Tracking</span>
@@ -169,7 +153,6 @@
         <span class="pill">Landscape &amp; Tablet 2-Pane</span>
       </div>
     </section>
-
     <section id="features">
       <h2 data-th="จุดเด่นของแอป (Key Features)" data-en="Key Features">จุดเด่นของแอป (Key Features)</h2>
       <div class="grid-2">
@@ -203,7 +186,6 @@
         </div>
       </div>
     </section>
-
     <section id="support">
       <h2 data-th="สนับสนุนผู้พัฒนา (Support &amp; Buy Me a Coffee)" data-en="Support the Creator">สนับสนุนผู้พัฒนา (Support &amp; Buy Me a Coffee)</h2>
       <div class="support-card">
@@ -231,7 +213,6 @@
         </div>
       </div>
     </section>
-
     <section id="contact">
       <h2 data-th="ติดต่อผู้พัฒนา (Contact)" data-en="Contact">ติดต่อผู้พัฒนา (Contact)</h2>
       <div class="card">
@@ -244,16 +225,14 @@
       </div>
     </section>
   </main>
-
   <footer>
     <div class="container">
       © 2026 Santiphap DEV · AGY TALK (`com.teamagent.agytalk`)
     </div>
   </footer>
-
   <script>
     (function () {
-      var lang = 'th';
+      var lang = 'en';
       var btn = document.getElementById('langToggle');
       function applyLang() {
         document.documentElement.lang = lang;
@@ -261,7 +240,11 @@
         for (var i = 0; i < nodes.length; i++) {
           nodes[i].textContent = nodes[i].getAttribute(lang === 'th' ? 'data-th' : 'data-en');
         }
+        if (btn) {
+          btn.textContent = lang === 'en' ? 'ไทย / EN' : 'EN / ไทย';
+        }
       }
+      applyLang();
       if (btn) {
         btn.addEventListener('click', function () {
           lang = lang === 'th' ? 'en' : 'th';
