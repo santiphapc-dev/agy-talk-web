@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santiphap DEV — AGY TALK (Voice &amp; AI Assistant)</title>
+  <meta name="description" content="AGY TALK — Smart Android Voice Assistant &amp; PC-Link Companion by Santiphap DEV. Privacy-first, AndroidKeyStore encrypted, 7 OLED themes." />
+  <style>
+    :root {
+      --bg-root: #080B18;
+      --bg-surface: #12172D;
+      --bg-elevated: #1C2340;
+      --border: #2A3558;
+      --text: #F8FAFC;
+      --muted: #98A8C8;
+      --cyan: #22D3EE;
+      --indigo: #818CF8;
+      --gold: #FBBF24;
+      --emerald: #34D399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #161E42 0%, var(--bg-root) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 11, 24, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 20px; max-width: 1040px; margin: 0 auto; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; color: var(--text); }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      box-shadow: 0 0 12px var(--cyan);
+    }
+    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--cyan); text-decoration: none; }
+    .lang-btn {
+      background: var(--bg-elevated); color: var(--cyan);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--cyan); }
+
+    /* Hero */
+    .hero { padding: 64px 0 44px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan); font-size: 0.85rem; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 900; letter-spacing: -0.02em; margin-bottom: 12px;
+      background: linear-gradient(90deg, #FFFFFF 0%, var(--cyan) 55%, var(--indigo) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { max-width: 700px; margin: 0 auto 26px; color: var(--muted); font-size: 1.05rem; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      border: 1px solid transparent; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB, var(--indigo));
+      color: #fff; box-shadow: 0 8px 24px rgba(129, 140, 248, 0.3);
+    }
+    .btn-glass { background: var(--bg-surface); color: var(--text); border-color: var(--border); }
+    .btn-coffee {
+      background: linear-gradient(135deg, #D97706, var(--gold));
+      color: #080B18; box-shadow: 0 8px 24px rgba(251, 191, 36, 0.25);
+    }
+    .pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald);
+    }
+
+    /* Sections */
+    section { padding: 36px 0; }
+    h2 { font-size: 1.5rem; color: var(--gold); margin-bottom: 18px; font-weight: 800; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: var(--cyan); }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Support Card */
+    .support-card {
+      background: linear-gradient(145deg, #151C38 0%, #10152B 100%);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 20px; padding: 28px; text-align: center;
+    }
+    .support-card p { max-width: 660px; margin: 0 auto 12px; color: var(--muted); }
+    .support-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .support-note { margin-top: 14px; font-size: 0.85rem; color: var(--muted); opacity: 0.9; }
+
+    /* Contact & Footer */
+    .contact-list { list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.95rem; }
+    footer {
+      margin-top: 32px; padding: 24px 0 36px;
+      border-top: 1px solid var(--border); text-align: center;
+      color: var(--muted); font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Santiphap DEV · AGY TALK</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features" data-th="ฟีเจอร์" data-en="Features">ฟีเจอร์</a>
+        <a href="#support" data-th="สนับสนุนผู้พัฒนา" data-en="Support">สนับสนุนผู้พัฒนา</a>
+        <a href="privacy-policy.html" data-th="นโยบายความเป็นส่วนตัว" data-en="Privacy Policy">นโยบายความเป็นส่วนตัว</a>
+        <button id="langToggle" class="lang-btn" type="button">EN / ไทย</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge" data-th="🎙️ AGY TALK · Android API 36 · Privacy-First" data-en="🎙️ AGY TALK · Android API 36 · Privacy-First">🎙️ AGY TALK · Android API 36 · Privacy-First</div>
+      <h1>AGY TALK</h1>
+      <p class="hero-sub"
+         data-th="ผู้ช่วยสั่งงานด้วยเสียงอัจฉริยะและหน้าจอ OLED คู่ใจบน Android — เชื่อมต่อ PC-Link ผ่าน QR Code หรือใช้งานโหมดออฟไลน์ได้ทันที ปลอดภัยด้วยการเข้ารหัส AndroidKeyStore"
+         data-en="Smart Android Voice Assistant &amp; OLED Companion — link your PC workspace via QR Code or try Offline Demo mode, secured with AndroidKeyStore encryption.">
+        ผู้ช่วยสั่งงานด้วยเสียงอัจฉริยะและหน้าจอ OLED คู่ใจบน Android — เชื่อมต่อ PC-Link ผ่าน QR Code หรือใช้งานโหมดออฟไลน์ได้ทันที ปลอดภัยด้วยการเข้ารหัส AndroidKeyStore
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.teamagent.agytalk" target="_blank" rel="noopener"
+           data-th="▶ Google Play (AGY TALK)" data-en="▶ Google Play (AGY TALK)">▶ Google Play (AGY TALK)</a>
+        <a class="btn btn-glass" href="privacy-policy.html"
+           data-th="🛡️ นโยบายความเป็นส่วนตัว" data-en="🛡️ Privacy Policy">🛡️ นโยบายความเป็นส่วนตัว</a>
+        <a class="btn btn-coffee" href="#support"
+           data-th="☕ สนับสนุน / ค่ากาแฟ" data-en="☕ Support Creator">☕ สนับสนุน / ค่ากาแฟ</a>
+      </div>
+
+      <div class="pills">
+        <span class="pill">AndroidKeyStore Encrypted</span>
+        <span class="pill">No Ad Tracking</span>
+        <span class="pill">7 OLED Themes</span>
+        <span class="pill">Landscape &amp; Tablet 2-Pane</span>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 data-th="จุดเด่นของแอป (Key Features)" data-en="Key Features">จุดเด่นของแอป (Key Features)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-th="🎙️ Voice, Wake Word &amp; Meeting Mode" data-en="🎙️ Voice, Wake Word &amp; Meeting Mode">🎙️ Voice, Wake Word &amp; Meeting Mode</h3>
+          <p data-th="สั่งงานด้วยเสียงไทย/อังกฤษ เปิดโหมด Standby เรียกปลุก หรือบันทึกสรุปการประชุมพร้อมระบบตัดเสียงสะท้อน AEC"
+             data-en="Hands-free Thai/English voice control, lock-screen standby wake word, and meeting recorder with hardware AEC barge-in.">
+            สั่งงานด้วยเสียงไทย/อังกฤษ เปิดโหมด Standby เรียกปลุก หรือบันทึกสรุปการประชุมพร้อมระบบตัดเสียงสะท้อน AEC
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-th="📷 PC-Link QR Bridge &amp; Offline Demo" data-en="📷 PC-Link QR Bridge &amp; Offline Demo">📷 PC-Link QR Bridge &amp; Offline Demo</h3>
+          <p data-th="สแกน QR เชื่อมพื้นที่ทำงานบน PC หรือทดลองใช้งานโหมดออฟไลน์ได้ทันที พร้อมเข้ารหัส Bearer Token ในเครื่อง"
+             data-en="Scan a QR code to link your PC workspace or start instantly in Offline Demo mode, with local AndroidKeyStore token encryption.">
+            สแกน QR เชื่อมพื้นที่ทำงานบน PC หรือทดลองใช้งานโหมดออฟไลน์ได้ทันที พร้อมเข้ารหัส Bearer Token ในเครื่อง
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-th="📺 Multi-Mode OLED &amp; Image Annotator" data-en="📺 Multi-Mode OLED &amp; Image Annotator">📺 Multi-Mode OLED &amp; Image Annotator</h3>
+          <p data-th="แสดงภาพ วิดีโอ นาฬิกาโฟกัส และมินิเกม Retro พร้อมเครื่องมือซูม หมุนภาพ และปากกาวาดส่งถาม AI ได้ทันที"
+             data-en="Display images, videos, focus timers, and retro content, plus fullscreen pinch-zoom, rotate, and pen annotation tools.">
+            แสดงภาพ วิดีโอ นาฬิกาโฟกัส และมินิเกม Retro พร้อมเครื่องมือซูม หมุนภาพ และปากกาวาดส่งถาม AI ได้ทันที
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-th="🎨 7 Interactive OLED Themes" data-en="🎨 7 Interactive OLED Themes">🎨 7 Interactive OLED Themes</h3>
+          <p data-th="ปรับแต่งบุคลิกหน้าจอได้ 7 ธีม รองรับทั้งแนวตั้งและแนวนอน (2-Pane Responsive) บนมือถือและแท็บเล็ต"
+             data-en="Choose from 7 animated OLED mascot themes with adaptive Portrait and 2-Pane Landscape layouts for phones and tablets.">
+            ปรับแต่งบุคลิกหน้าจอได้ 7 ธีม รองรับทั้งแนวตั้งและแนวนอน (2-Pane Responsive) บนมือถือและแท็บเล็ต
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <h2 data-th="สนับสนุนผู้พัฒนา (Support &amp; Buy Me a Coffee)" data-en="Support the Creator">สนับสนุนผู้พัฒนา (Support &amp; Buy Me a Coffee)</h2>
+      <div class="support-card">
+        <p data-th="AGY TALK พัฒนาขึ้นโดย Santiphap DEV เพื่อให้ใช้งานได้อย่างคล่องตัว ไม่มีโฆษณารบกวน และไม่เก็บข้อมูลส่วนตัวขายให้บุคคลที่สาม"
+           data-en="AGY TALK is crafted by Santiphap DEV with no intrusive ads and zero personal data tracking.">
+          AGY TALK พัฒนาขึ้นโดย Santiphap DEV เพื่อให้ใช้งานได้อย่างคล่องตัว ไม่มีโฆษณารบกวน และไม่เก็บข้อมูลส่วนตัวขายให้บุคคลที่สาม
+        </p>
+        <p data-th="หากชื่นชอบผลงาน สามารถส่งกำลังใจหรือเลี้ยงกาแฟผู้พัฒนาได้ทางอีเมลด้านล่าง (สามารถเพิ่มลิงก์ Buy Me a Coffee / Ko-fi หรือ QR พร้อมเพย์บนหน้าเว็บนี้ได้ทุกเมื่อ)"
+           data-en="If you enjoy AGY TALK, you can send support or reach out to Santiphap DEV below (Ko-fi / Buy Me a Coffee links can be added here anytime).">
+          หากชื่นชอบผลงาน สามารถส่งกำลังใจหรือเลี้ยงกาแฟผู้พัฒนาได้ทางอีเมลด้านล่าง (สามารถเพิ่มลิงก์ Buy Me a Coffee / Ko-fi หรือ QR พร้อมเพย์บนหน้าเว็บนี้ได้ทุกเมื่อ)
+        </p>
+        <div class="support-actions">
+          <a class="btn btn-coffee" href="mailto:sntphp@gmail.com?subject=Support%20AGY%20TALK%20(%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F)"
+             data-th="☕ ติดต่อ / เลี้ยงกาแฟ (sntphp@gmail.com)" data-en="☕ Contact / Support (sntphp@gmail.com)">
+            ☕ ติดต่อ / เลี้ยงกาแฟ (sntphp@gmail.com)
+          </a>
+          <a class="btn btn-glass" href="https://github.com/santiphapc-dev/agy-talk-web" target="_blank" rel="noopener">
+            ⭐ GitHub Repository
+          </a>
+        </div>
+        <div class="support-note"
+             data-th="หมายเหตุ: หน้าสนับสนุนนี้แยกจากตัวแอป Android ตามนโยบาย Google Play อย่างเคร่งครัด"
+             data-en="Note: This creator support page lives solely on the web, separate from the Android app.">
+          หมายเหตุ: หน้าสนับสนุนนี้แยกจากตัวแอป Android ตามนโยบาย Google Play อย่างเคร่งครัด
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 data-th="ติดต่อผู้พัฒนา (Contact)" data-en="Contact">ติดต่อผู้พัฒนา (Contact)</h2>
+      <div class="card">
+        <ul class="contact-list">
+          <li><strong>Creator:</strong> Santiphap DEV</li>
+          <li><strong>Email:</strong> <a href="mailto:sntphp@gmail.com">sntphp@gmail.com</a></li>
+          <li><strong>Website:</strong> <a href="https://santiphapc-dev.github.io/agy-talk-web/">https://santiphapc-dev.github.io/agy-talk-web/</a></li>
+          <li><strong>Privacy Policy:</strong> <a href="https://santiphapc-dev.github.io/agy-talk-web/privacy-policy.html">https://santiphapc-dev.github.io/agy-talk-web/privacy-policy.html</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Santiphap DEV · AGY TALK (`com.teamagent.agytalk`)
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var lang = 'th';
+      var btn = document.getElementById('langToggle');
+      function applyLang() {
+        document.documentElement.lang = lang;
+        var nodes = document.querySelectorAll('[data-th][data-en]');
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].textContent = nodes[i].getAttribute(lang === 'th' ? 'data-th' : 'data-en');
+        }
+      }
+      if (btn) {
+        btn.addEventListener('click', function () {
+          lang = lang === 'th' ? 'en' : 'th';
+          applyLang();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
